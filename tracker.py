@@ -3,17 +3,32 @@
 # Work in order: Level 1 first, then 2, 3, 4, 5. Run "python check.py" any time.
 #
 # My plan:
-#
+#the point of this program is to make a tracker that tracks habits and sucess of new year's resolutions. 
 
 from datetime import date, timedelta
 
 from data import CHECKINS, GOALS, RAW_LOG, TODAY
 
+# Level 1 Plan
+
+# The program should result in the amount of days that a check in was done for a specific habit/resolution
+# Step 1: go through each check in one at a time 
+# Step 2: only keep the first check-ins where the resolution is the one that we are targeting/looking for 
+# Step 3: make sure I do not count any multiples
+# Comes out: the number of different days that a resolution was done
+
+#little note that check ins is the list of many things that were done and were trying to classify 
+#them into the right places so that the organization is better
+
 
 # -------- Level 1 --------
 # How many different days have a check in for this resolution.
 def days_done(checkins, resolution):
-    return None
+    day = set()
+    for numDay, whatYouDid in checkins:
+        if whatYouDid == resolution:
+            day.add(numDay)
+    return len(day)
 
 
 # -------- Level 2 --------
