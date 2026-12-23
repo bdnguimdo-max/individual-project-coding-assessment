@@ -58,7 +58,10 @@ def daily_streaks(checkins, resolution, today):
         if current > longest:
             longest = current
         previous_day = one_at_a_time
-    return longest
+    today = date.fromisoformat(today)
+    if previous_day != today and previous_day != today - timedelta(days=1):
+        current = 0
+    return longest, current
 
 
 # -------- Level 3 --------
