@@ -13,7 +13,7 @@ from data import CHECKINS, GOALS, RAW_LOG, TODAY
 
 # The program should result in the amount of days that a check in was done for a specific habit/resolution
 # Step 1: go through each check in one at a time 
-# Step 2: only keep the first check-ins where the resolution is the one that we are targeting/looking for 
+# Step 2: only keep the first check-ins where the resolution is the one that we are targeting/looking for (we file it out using the set() function)
 # Step 3: make sure I do not count any multiples
 # Comes out: the number of different days that a resolution was done
 
@@ -30,11 +30,35 @@ def days_done(checkins, resolution):
             day.add(numDay)
     return len(day)
 
-
+# Set up Plan:
+# Step 1: collect the different days for this resoltuion
+# Step 2: put the days from earliest to latest ( we do this with the function sorted() )
+# Step 3: go through the days one at a time
+# Step 4: if the day is right after the last one, add one to the streak
+# Step 5: if it isn't, then start the streak over at 1 
+# Step 6: if the streak so far is bigger than any other previous streak, then replace the previous longest streak with this one
+# Step 7: remember this day as the previous day before moving on (this was the hardest part finding out what timedelta was and using it within the code ) 
+# Comes Out: both the longest and current streak. 
 # -------- Level 2 --------
 # (longest, current) streak of days in a row. A missed day breaks it.
 def daily_streaks(checkins, resolution, today):
-    return None
+    day = set()
+    for numDay, whatYouDid in checkins:
+        if whatYouDid == resolution:
+           day.add(date.fromisoformat(numDay))
+    in_order = sorted(day)
+    longest = 0
+    current = 0
+    previous_day = None
+    for one_at_a_time in in_order:
+        if previous_day is not None and one_at_a_time == previous_day + timedelta(days=1):
+            current +=1 
+        else:
+            current =1
+        if current > longest:
+            longest = current
+        previous_day = one_at_a_time
+    return longest
 
 
 # -------- Level 3 --------
