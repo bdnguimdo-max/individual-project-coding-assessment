@@ -63,11 +63,44 @@ def daily_streaks(checkins, resolution, today):
         current = 0
     return longest, current
 
-
+# Set up Plan: 
+# Step 1: collect the days as real dates
+# Step 2: if there are no check ins return streak to 0 
+# Step 3: start at the first check in and go until today
+# Step 4: if they check in that day, increase the streak and if necessary increase the longest 
+# Step 5: if they missed it and it's today, do nothing because the day isn't over
+# Step 6: if they missed it and this months freeze is unsued, save the streak but do not increase
+# Step 7: if they missed it and the freeze is already used, make the streak 0 
+# Step 8: if the streak is bigger than the longest, save it as the new longest streak
+# Comes out: the longest streak and the current streak 
 # -------- Level 3 --------
 # Same as Level 2, with one freeze per calendar month.
 def freeze_streaks(checkins, resolution, today):
-    return None
+    day = set()
+    for numDay, whatYouDid in checkins:
+        if whatYouDid == resolution:
+           day.add(date.fromisoformat(numDay))
+    today = date.fromisoformat(today)
+    if len(day) == 0:
+        return 0,0
+    longest = 0
+    current = 0 
+    freeze_month = None
+    this_day = min(day)
+    while this_day <= today:
+        month = (this_day.year, this_day.month)
+        if this_day in day:
+            current += 1
+        elif this_day == today:
+            pass
+        elif month!= freeze_month:
+            freeze_month = month
+        else:
+            current = 0
+        if current > longest:
+            longest = current
+        this_day = this_day + timedelta(days=1)
+    return longest, current
 
 
 # -------- Level 4 --------
